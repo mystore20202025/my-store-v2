@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}الاستفسارات الواردة - لوحة التحكم{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 2rem;">
+        <h1 style="color: white;"><i class="fas fa-envelope"></i> الاستفسارات الواردة</h1>
+        <span style="color: white; background: #667eea; padding: 0.5rem 1rem; border-radius: 20px;">
+            {{ inquiries|length }} استفسار
+        </span>
+    </div>
+
+    {% if inquiries %}
+        <div class="stat-card">
+            {% for inquiry in inquiries %}
+                <div style="padding: 1.5rem; border-bottom: 1px solid #e5e7eb; {% if inquiry[6] == 'unread' %}background: #f0f9ff;{% endif %}">
+                    <div style="display: flex; justify-content: between; align-items: start; margin-bottom: 1rem;">
+                        <div>
+                            <h3 style="color: #374151; margin-bottom: 0.5rem;">{{ inquiry[1] }}</h3>
+                            {% if inquiry[2] %}
+                                <p style="color: #667eea; margin: 0.25rem 0;">
+                                    <i class="fas fa-phone"></i> {{ inquiry[2] }}
+                                </p>
+                            {% endif %}
+                            {% if inquiry[3] %}
+                                <p style="color: #667eea; margin: 0.25rem 0;">
+                                    <i class="fas fa-envelope"></i> {{ inquiry[3] }}
+                                </p>
+                            {% endif %}
+                            {% if inquiry[7] %}
+                                <p style="color: #6b7280; margin: 0.25rem 0;">
+                                    <i class="fas fa-box"></i> عن: {{ inquiry[7] }}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <div style="text-align: left;">
+                            <span style="color: #6b7280; font-size: 0.9rem;">{{ inquiry[8] }}</span>
+                            {% if inquiry[6] == 'unread' %}
+                                <span style="background: #ef4444; color: white; padding: 0.25rem 0.5rem; border-radius: 20px; font-size: 0.8rem; margin-right: 0.5rem;">جديد</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <p style="color: #374151; line-height: 1.6; margin-bottom: 1rem;">{{ inquiry[4] }}</p>
+                    
+                    <div style="display: flex; gap: 0.5rem;">
+                        {% if inquiry[2] %}
+                            <a href="tel:{{ inquiry[2] }}" class="btn btn-primary" style="padding: 0.5rem 1rem;">
+                                <i class="fas fa-phone"></i> اتصل
+                            </a>
+                        {% endif %}
+                        {% if inquiry[3] %}
+                            <a href="mailto:{{ inquiry[3] }}" class="btn btn-secondary" style="padding: 0.5rem 1rem;">
+                                <i class="fas fa-envelope"></i> رد
+                            </a>
+                        {% endif %}
+                        <a href="{{ url_for('delete_inquiry', inquiry_id=inquiry[0]) }}" class="btn btn-secondary" style="padding: 0.5rem 1rem; background: #ef4444;" onclick="return confirm('هل أنت متأكد من حذف هذا الاستفسار؟')">
+                            <i class="fas fa-trash"></i> حذف
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="stat-card" style="text-align: center; padding: 3rem;">
+            <i class="fas fa-envelope-open" style="font-size: 4rem; color: #667eea; margin-bottom: 1rem;"></i>
+            <h3 style="color: #374151;">لا توجد استفسارات حالياً</h3>
+            <p style="color: #6b7280;">ستظهر هنا الاستفسارات التي يرسلها العملاء</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل الدخول - لوحة التحكم{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        <div class="auth-form">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-lock" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+                <h2>تسجيل الدخول إلى لوحة التحكم</h2>
+                <p style="color: #6b7280;">أدخل بيانات الدخول للوصول إلى إدارة المتجر</p>
+            </div>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> اسم المستخدم</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-key"></i> كلمة المرور</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </form>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: #f8fafc; border-radius: 10px; text-align: center;">
+                <h4 style="color: #667eea; margin-bottom: 0.5rem;">بيانات الدخول الافتراضية</h4>
+                <p style="margin: 0.25rem 0;"><strong>اسم المستخدم:</strong> admin</p>
+                <p style="margin: 0.25rem 0;"><strong>كلمة المرور:</strong> admin123</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

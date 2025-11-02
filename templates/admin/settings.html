@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}الإعدادات - لوحة التحكم{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 2rem;">
+        <h1 style="color: white;"><i class="fas fa-cog"></i> الإعدادات المتقدمة</h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-right"></i> العودة
+        </a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <!-- إعدادات المتجر -->
+        <div class="stat-card">
+            <h3 style="color: #667eea; margin-bottom: 1.5rem;"><i class="fas fa-store"></i> إعدادات المتجر</h3>
+            <form method="POST">
+                <div class="form-group">
+                    <label for="store_name"><i class="fas fa-signature"></i> اسم المتجر</label>
+                    <input type="text" id="store_name" name="store_name" value="{{ settings.store_name if settings.store_name else '' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact_phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                    <input type="text" id="contact_phone" name="contact_phone" value="{{ settings.contact_phone if settings.contact_phone else '' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact_email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="contact_email" name="contact_email" value="{{ settings.contact_email if settings.contact_email else '' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="store_address"><i class="fas fa-map-marker-alt"></i> العنوان</label>
+                    <input type="text" id="store_address" name="store_address" value="{{ settings.store_address if settings.store_address else '' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="working_hours"><i class="fas fa-clock"></i> أوقات العمل</label>
+                    <input type="text" id="working_hours" name="working_hours" value="{{ settings.working_hours if settings.working_hours else '' }}" required>
+                </div>
+
+                <input type="hidden" name="update_settings" value="1">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> حفظ إعدادات المتجر
+                </button>
+            </form>
+        </div>
+
+        <!-- وسائل التواصل الاجتماعي -->
+        <div class="stat-card">
+            <h3 style="color: #667eea; margin-bottom: 1.5rem;"><i class="fas fa-share-alt"></i> وسائل التواصل</h3>
+            <form method="POST">
+                <div class="form-group">
+                    <label for="facebook_url"><i class="fab fa-facebook" style="color: #1877F2;"></i> فيسبوك</label>
+                    <input type="url" id="facebook_url" name="facebook_url" value="{{ settings.facebook_url if settings.facebook_url else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="twitter_url"><i class="fab fa-twitter" style="color: #1DA1F2;"></i> تويتر</label>
+                    <input type="url" id="twitter_url" name="twitter_url" value="{{ settings.twitter_url if settings.twitter_url else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="instagram_url"><i class="fab fa-instagram" style="color: #E4405F;"></i> انستغرام</label>
+                    <input type="url" id="instagram_url" name="instagram_url" value="{{ settings.instagram_url if settings.instagram_url else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp_number"><i class="fab fa-whatsapp" style="color: #25D366;"></i> واتساب</label>
+                    <input type="text" id="whatsapp_number" name="whatsapp_number" value="{{ settings.whatsapp_number if settings.whatsapp_number else '' }}">
+                </div>
+
+                <input type="hidden" name="update_settings" value="1">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> حفظ وسائل التواصل
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- إعدادات إضافية -->
+    <div class="stat-card" style="margin-top: 2rem;">
+        <h3 style="color: #667eea; margin-bottom: 1.5rem;"><i class="fas fa-truck"></i> إعدادات الشحن والعروض</h3>
+        <form method="POST">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label for="shipping_info"><i class="fas fa-shipping-fast"></i> معلومات الشحن</label>
+                    <input type="text" id="shipping_info" name="shipping_info" value="{{ settings.shipping_info if settings.shipping_info else '' }}" placeholder="مثال: توصيل خلال 2-5 أيام">
+                </div>
+
+                <div class="form-group">
+                    <label for="free_shipping_limit"><i class="fas fa-tag"></i> حد الشحن المجاني (ريال)</label>
+                    <input type="number" id="free_shipping_limit" name="free_shipping_limit" value="{{ settings.free_shipping_limit if settings.free_shipping_limit else '' }}" placeholder="مثال: 200">
+                </div>
+            </div>
+            <input type="hidden" name="update_settings" value="1">
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                <i class="fas fa-save"></i> حفظ إعدادات الشحن
+            </button>
+        </form>
+    </div>
+
+    <!-- تغيير كلمة المرور -->
+    <div class="stat-card" style="margin-top: 2rem;">
+        <h3 style="color: #667eea; margin-bottom: 1.5rem;"><i class="fas fa-lock"></i> تغيير كلمة المرور</h3>
+        <form method="POST">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label for="current_password"><i class="fas fa-key"></i> كلمة المرور الحالية</label>
+                    <input type="password" id="current_password" name="current_password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="new_password"><i class="fas fa-key"></i> كلمة المرور الجديدة</label>
+                    <input type="password" id="new_password" name="new_password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password"><i class="fas fa-key"></i> تأكيد كلمة المرور</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required>
+                </div>
+            </div>
+
+            <input type="hidden" name="change_password" value="1">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-save"></i> تغيير كلمة المرور
+            </button>
+        </form>
+    </div>
+
+    <!-- معلومات النظام -->
+    <div class="stat-card" style="margin-top: 2rem;">
+        <h3 style="color: #667eea; margin-bottom: 1.5rem;"><i class="fas fa-info-circle"></i> معلومات النظام</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div>
+                <strong>إصدار التطبيق:</strong>
+                <span>2.0.0</span>
+            </div>
+            <div>
+                <strong>آخر تحديث:</strong>
+                <span>ديسمبر 2024</span>
+            </div>
+            <div>
+                <strong>عدد المنتجات:</strong>
+                <span>{{ total_products }}</span>
+            </div>
+            <div>
+                <strong>عدد الاستفسارات:</strong>
+                <span>{{ total_inquiries }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

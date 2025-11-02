@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}اتصل بنا - {{ settings.store_name if settings.store_name else 'منصة العرض' }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="background: white; border-radius: 20px; padding: 3rem; margin: 2rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="color: #1f2937; margin-bottom: 1rem;"><i class="fas fa-headset"></i> اتصل بنا</h1>
+            <p style="color: #6b7280; font-size: 1.2rem;">نحن هنا لمساعدتك! تواصل معنا لأي استفسار</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+            <!-- نموذج الاتصال -->
+            <div>
+                <h2 style="color: #374151; margin-bottom: 1.5rem;">أرسل رسالة</h2>
+                <form method="POST" action="{{ url_for('contact') }}">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> اسمك *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> رقم الهاتف *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment"></i> رسالتك *</label>
+                        <textarea id="message" name="message" rows="6" placeholder="اكتب رسالتك هنا..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                    </button>
+                </form>
+            </div>
+
+            <!-- معلومات الاتصال -->
+            <div>
+                <h2 style="color: #374151; margin-bottom: 1.5rem;">معلومات التواصل</h2>
+                <div style="background: #f8fafc; padding: 2rem; border-radius: 15px;">
+                    {% if settings.contact_phone %}
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: #667eea; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3 style="color: #374151; margin: 0;">الهاتف</h3>
+                            <p style="color: #6b7280; margin: 0.25rem 0;">{{ settings.contact_phone }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if settings.contact_email %}
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: #667eea; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3 style="color: #374151; margin: 0;">البريد الإلكتروني</h3>
+                            <p style="color: #6b7280; margin: 0.25rem 0;">{{ settings.contact_email }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if settings.working_hours %}
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: #667eea; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3 style="color: #374151; margin: 0;">أوقات العمل</h3>
+                            <p style="color: #6b7280; margin: 0.25rem 0;">{{ settings.working_hours }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if settings.store_address %}
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="background: #667eea; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3 style="color: #374151; margin: 0;">العنوان</h3>
+                            <p style="color: #6b7280; margin: 0.25rem 0;">{{ settings.store_address }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- وسائل التواصل الاجتماعي -->
+                {% if settings.facebook_url or settings.twitter_url or settings.instagram_url or settings.whatsapp_number %}
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: #374151; margin-bottom: 1rem;">تابعنا على</h3>
+                    <div style="display: flex; gap: 1rem;">
+                        {% if settings.facebook_url %}
+                        <a href="{{ settings.facebook_url }}" style="background: #1877F2; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        {% endif %}
+                        {% if settings.twitter_url %}
+                        <a href="{{ settings.twitter_url }}" style="background: #1DA1F2; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        {% endif %}
+                        {% if settings.instagram_url %}
+                        <a href="{{ settings.instagram_url }}" style="background: #E4405F; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        {% endif %}
+                        {% if settings.whatsapp_number %}
+                        <a href="https://wa.me/{{ settings.whatsapp_number }}" style="background: #25D366; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

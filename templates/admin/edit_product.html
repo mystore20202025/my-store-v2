@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}تعديل المنتج - لوحة التحكم{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 2rem;">
+        <h1 style="color: white;"><i class="fas fa-edit"></i> تعديل المنتج</h1>
+        <a href="{{ url_for('admin_products') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-right"></i> العودة للمنتجات
+        </a>
+    </div>
+
+    <div class="form-container">
+        <div class="auth-form">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-tag"></i> اسم المنتج *</label>
+                    <input type="text" id="name" name="name" value="{{ product[1] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price"><i class="fas fa-money-bill"></i> السعر (ريال) *</label>
+                    <input type="number" id="price" name="price" step="0.01" min="0" value="{{ product[2] }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category"><i class="fas fa-folder"></i> القسم</label>
+                    <select id="category" name="category">
+                        <option value="الكترونيات" {% if product[5] == 'الكترونيات' %}selected{% endif %}>الكترونيات</option>
+                        <option value="ملابس" {% if product[5] == 'ملابس' %}selected{% endif %}>ملابس</option>
+                        <option value="أثاث" {% if product[5] == 'أثاث' %}selected{% endif %}>أثاث</option>
+                        <option value="رياضة" {% if product[5] == 'رياضة' %}selected{% endif %}>رياضة</option>
+                        <option value="منزلية" {% if product[5] == 'منزلية' %}selected{% endif %}>منزلية</option>
+                        <option value="أخرى" {% if product[5] == 'أخرى' %}selected{% endif %}>أخرى</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description"><i class="fas fa-file-alt"></i> وصف المنتج</label>
+                    <textarea id="description" name="description" rows="5" placeholder="وصف مفصل عن المنتج...">{{ product[3] }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image"><i class="fas fa-image"></i> صورة المنتج</label>
+                    {% if product[4] %}
+                        <div style="margin-bottom: 1rem;">
+                            <img src="{{ url_for('static', filename='images/uploads/' + product[4]) }}" alt="{{ product[1] }}" style="width: 150px; height: 150px; object-fit: cover; border-radius: 10px;">
+                            <p style="color: #6b7280; margin-top: 0.5rem;">الصورة الحالية</p>
+                        </div>
+                    {% endif %}
+                    <input type="file" id="image" name="image" accept="image/*">
+                    <small style="color: #6b7280; display: block; margin-top: 0.5rem;">اترك الحقل فارغاً للحفاظ على الصورة الحالية</small>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="available" name="available" {% if product[6] == 1 %}checked{% endif %}>
+                        <span>المنتج متاح للعرض</span>
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-save"></i> حفظ التغييرات
+                    </button>
+                    <a href="{{ url_for('admin_products') }}" class="btn btn-secondary" style="flex: 1; text-align: center;">
+                        <i class="fas fa-times"></i> إلغاء
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

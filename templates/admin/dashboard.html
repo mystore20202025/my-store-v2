@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة التحكم - {{ settings.store_name if settings.store_name else 'منصة العرض' }}{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h1>
+        <p>مرحباً بعودتك، {{ session.get('admin_username') }}</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_products }}</h3>
+                <p>إجمالي المنتجات</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_inquiries }}</h3>
+                <p>الاستفسارات</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ new_inquiries }}</h3>
+                <p>استفسارات جديدة</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_categories }}</h3>
+                <p>الأقسام</p>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+        <div class="stat-card">
+            <h3 style="color: #667eea; margin-bottom: 1rem;"><i class="fas fa-bolt"></i> إجراءات سريعة</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="{{ url_for('admin_products') }}" class="btn btn-primary">
+                    <i class="fas fa-boxes"></i> إدارة المنتجات
+                </a>
+                <a href="{{ url_for('add_product') }}" class="btn btn-secondary">
+                    <i class="fas fa-plus"></i> إضافة منتج جديد
+                </a>
+                <a href="{{ url_for('admin_inquiries') }}" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> الاستفسارات الواردة
+                </a>
+                <a href="{{ url_for('admin_settings') }}" class="btn btn-secondary">
+                    <i class="fas fa-cog"></i> الإعدادات
+                </a>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <h3 style="color: #667eea; margin-bottom: 1rem;"><i class="fas fa-chart-line"></i> نشاط حديث</h3>
+            {% if recent_products %}
+                <div style="max-height: 200px; overflow-y: auto;">
+                    {% for product in recent_products %}
+                        <div style="padding: 0.5rem; border-bottom: 1px solid #e5e7eb;">
+                            <strong>{{ product[1] }}</strong>
+                            <br>
+                            <small style="color: #6b7280;">{{ product[2] }} ر.س - {{ product[7] }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p style="color: #6b7280; text-align: center;">لا توجد منتجات حديثة</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

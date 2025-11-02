@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}الرئيسية - {{ settings.store_name if settings.store_name else 'منصة العرض' }}{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>مرحباً بك في {{ settings.store_name if settings.store_name else 'منصتنا' }}</h1>
+        <p>استعرض منتجاتنا واتصل بنا للاستفسار</p>
+        <a href="{{ url_for('products') }}" class="btn btn-primary" style="margin-top: 2rem;">
+            <i class="fas fa-shopping-bag"></i> استعرض المنتجات
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="products-section">
+        <h2 style="text-align: center; color: white; margin-bottom: 2rem; font-size: 2.5rem;">أحدث المنتجات</h2>
+        
+        {% if products %}
+            <div class="products-grid">
+                {% for product in products %}
+                    <div class="product-card">
+                        {% if product[4] %}
+                            <img src="{{ url_for('static', filename='images/uploads/' + product[4]) }}" alt="{{ product[1] }}" class="product-image">
+                        {% else %}
+                            <div class="product-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                                <i class="fas fa-box" style="font-size: 3rem;"></i>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="product-info">
+                            <h3 class="product-name">{{ product[1] }}</h3>
+                            <p class="product-price">{{ product[2] }} ريال</p>
+                            <p class="product-description">
+                                {{ product[3][:100] }}{% if product[3]|length > 100 %}...{% endif %}
+                            </p>
+                            
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <a href="{{ url_for('product_detail', product_id=product[0]) }}" class="btn btn-primary" style="flex: 1;">
+                                    <i class="fas fa-eye"></i> التفاصيل
+                                </a>
+                                <a href="{{ url_for('inquiry', product_id=product[0]) }}" class="btn btn-secondary" style="flex: 1;">
+                                    <i class="fas fa-question"></i> استفسر
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="{{ url_for('products') }}" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;">
+                    <i class="fas fa-boxes"></i> عرض جميع المنتجات
+                </a>
+            </div>
+        {% else %}
+            <div style="text-align: center; color: white; padding: 3rem;">
+                <i class="fas fa-box-open" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                <h3>لا توجد منتجات متاحة حالياً</h3>
+                <p>سيتم إضافة المنتجات قريباً</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

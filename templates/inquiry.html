@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}استفسار عن {{ product[1] }} - {{ settings.store_name if settings.store_name else 'منصة العرض' }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="background: white; border-radius: 20px; padding: 3rem; margin: 2rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="color: #1f2937; margin-bottom: 1rem;"><i class="fas fa-question-circle"></i> استفسار عن المنتج</h1>
+            <p style="color: #6b7280;">سنكون سعداء بالإجابة على استفساراتك</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+            <!-- نموذج الاستفسار -->
+            <div>
+                <h2 style="color: #374151; margin-bottom: 1.5rem;">أرسل استفسارك</h2>
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> اسمك *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> رقم الهاتف *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment"></i> رسالتك *</label>
+                        <textarea id="message" name="message" rows="6" placeholder="اكتب استفسارك هنا..." required></textarea>
+                    </div>
+
+                    <input type="hidden" name="product_id" value="{{ product[0] }}">
+                    <input type="hidden" name="product_name" value="{{ product[1] }}">
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> إرسال الاستفسار
+                    </button>
+                </form>
+            </div>
+
+            <!-- معلومات المنتج -->
+            <div>
+                <h2 style="color: #374151; margin-bottom: 1.5rem;">المنتج المعني</h2>
+                <div style="background: #f8fafc; padding: 2rem; border-radius: 15px;">
+                    {% if product[4] %}
+                        <img src="{{ url_for('static', filename='images/uploads/' + product[4]) }}" alt="{{ product[1] }}" style="width: 100%; border-radius: 10px; margin-bottom: 1rem;">
+                    {% else %}
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; margin-bottom: 1rem;">
+                            <i class="fas fa-box" style="font-size: 3rem;"></i>
+                        </div>
+                    {% endif %}
+                    
+                    <h3 style="color: #374151; margin-bottom: 0.5rem;">{{ product[1] }}</h3>
+                    <p style="color: #667eea; font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">{{ product[2] }} ر.س</p>
+                    
+                    {% if product[3] %}
+                        <p style="color: #6b7280; line-height: 1.6;">{{ product[3][:150] }}...</p>
+                    {% endif %}
+                </div>
+
+                <!-- معلومات الاتصال -->
+                <div style="margin-top: 2rem;">
+                    <h3 style="color: #374151; margin-bottom: 1rem;">معلومات التواصل</h3>
+                    {% if settings.contact_phone %}
+                        <p style="color: #6b7280; margin: 0.5rem 0;">
+                            <i class="fas fa-phone"></i> {{ settings.contact_phone }}
+                        </p>
+                    {% endif %}
+                    {% if settings.contact_email %}
+                        <p style="color: #6b7280; margin: 0.5rem 0;">
+                            <i class="fas fa-envelope"></i> {{ settings.contact_email }}
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
